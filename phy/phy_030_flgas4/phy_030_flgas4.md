@@ -444,6 +444,147 @@ $$
 
 olarak gösterilebilir.
 
+Dikkat edersek $\tau_{xx}$n, $\tau_{xy}$, $\tau_{xz}$, vs. gibi
+materyel mekanığinde olan büyüklükler üstteki denklemde yok, çünkü
+Euler denklemleri akışkanlık faraziyesi ile bunları yok sayıyor,
+böylece daha sade bir formülasyona erisebiliyor. Tam tekmilli
+Navier–Stokes denkleminde bu büyüklükler mevcuttur.
+
+Enerji Muhafazasi
+
+Birim hacimdeki toplam enerjinin $\rho E$ oldugunu soylemistik, x
+yonundeki kutle akisi $\rho u$, o zaman x yonundeki enerji akisinin
+$\rho E u$ oldugunu soyleyebiliriz. Benzer sekilde y,z yonleri icin
+$\rho E v$, $\rho E w$ olacaktir. Simdi yine ufak hacimimizdeki net
+enerji durumuna bakalim, net akis daha once kullandigimiz teknikler
+ile
+
+$$
+- \frac{\partial(\rho Eu)}{\partial x}
+- \frac{\partial(\rho Ev)}{\partial y}
+- \frac{\partial(\rho Ew)}{\partial z}
+$$
+
+ile gosterilebilir.
+
+Fakat bir enerji değiştirme yöntemi daha var. Aynen momentum
+durumundaki kontrol hacimi içindeki momentumu kütle yer değişimi
+olmadan değiştirmek mümkün olduğu gibi, içeri doğru kütle akışı
+olmadan enerji değişimi yapmak ta mümkündür. Bunun mekanizması yine
+basınç ile, dışarıdan basınç içeride iş (work) yapabilir ve bu enerji
+değişimine eşittir [1]. İş hesabı kuvvet çarpı mesafe, birim zamandaki
+yapılan iş enerji değişimine eşittir. Yine ufak hacime bakalım, x
+üzerideki sola bakan yüzeyde $p$ basıncı var, demek ki orada etki eden
+kuvvet $p \ud x \ud y$. O noktadaki sıvı hızı $u$ o zaman sıvının
+yarattığı güç etkisi
+
+$$
+(pu)_x \ud y \ud z .
+$$
+
+Hacim sağ yüzünde
+
+$$
+-(pu)_{x+\ud x} \ud y \ud z .
+$$
+
+Taylor açılım tekniğini uygulayıp farkı hesaplıyoruz,
+
+$$
+(pu)_x \ud y \ud z -
+\left[(pu)_x + \frac{\partial(pu)}{\partial x}\ud x\right] \ud y \ud z 
+$$
+
+$$
+= -\frac{\partial(pu)}{\partial x} \ud x \ud y \ud z
+$$
+
+y,z yüzleri aynı tekniği kullanıyor,
+
+$$
+-\frac{\partial(pv)}{\partial y} \ud x \ud y \ud z,
+\qquad
+-\frac{\partial(pw)}{\partial z} \ud x \ud y \ud z .
+$$
+
+Hepsini bir araya koyup $\ud x \ud y \ud z$ ile bölüyoruz,
+
+$$
+\frac{\partial(\rho E)}{\partial t} =
+-\left[
+   \frac{\partial(\rho Eu)}{\partial x} +
+   \frac{\partial(\rho Ev)}{\partial y}+
+   \frac{\partial(\rho Ew)}{\partial z}
+\right]
+-\left[
+   \frac{\partial(pu)}{\partial x} +
+   \frac{\partial(pv)}{\partial y} +
+   \frac{\partial(pw)}{\partial z}
+\right]
+$$
+
+Her şeyi eşitliğin sol tarafına geçirip benzer türev terimlerini gruplarsak,
+
+$$
+\frac{\partial(\rho E)}{\partial t}
++\frac{\partial[(\rho E+p)u]}{\partial x}
++\frac{\partial[(\rho E+p)v]}{\partial y}
++\frac{\partial[(\rho E+p)w]}{\partial z}=0
+$$
+
+Daha kısa şekilde yazmak için farklı notasyon kullanımı ile,
+
+$$
+\dfrac{\partial(\rho E)}{\partial t} +
+\nabla \cdot \left[(\rho E+p)\mathbf V \right] = 0
+$$
+
+Not: Altta gerçek dünyadan bir örnek, bir piston aşağı doğru inince
+kütle aktarımı olmaz, ama iç hacimdeki enerji artar, çünkü kuvvet
+çarpı mesafeye oranlı bir iş yapılmıştır.
+
+![](phy_030_flgas4_01.jpg)
+
+Bu denklemler [1, sf. 77]'deki muhafaza formundaki Euler denklemlerine
+benziyor mu? Oradaki denklemler
+
+Kutle
+
+$$
+\frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\mathbf V)=0
+$$
+
+Momentum
+
+$$
+\frac{\partial(\rho u)}{\partial t}+\nabla\cdot(\rho u\mathbf V) =
+-\frac{\partial p}{\partial x}
+$$
+
+$$
+\frac{\partial(\rho v)}{\partial t}+\nabla\cdot(\rho v\mathbf V) =
+-\frac{\partial p}{\partial y}
+$$
+
+$$
+\frac{\partial(\rho w)}{\partial t}+\nabla\cdot(\rho w\mathbf V) =
+-\frac{\partial p}{\partial z}
+$$
+
+Enerji
+
+$$
+\frac{\partial}{\partial t}\left[\rho\left(e+\frac{V^2}{2}\right)\right] +
+\nabla\cdot\left[\rho\left(e+\frac{V^2}{2}\right)\mathbf V\right] =
+-\frac{\partial(up)}{\partial x} 
+- \frac{\partial(vp)}{\partial y} 
+- \frac{\partial(wp)}{\partial z}
+$$
+
+Dikkat: [1]'ın enerji denklemindeki gövde kuvveti $+\rho\dot q$ ve
+hacimsel ısı eki $\rho\mathbf f\cdot\mathbf V$ terimleri atıldı çünkü
+biz onları sıfır kabul ettik.
+
 
 [devam edecek]
 

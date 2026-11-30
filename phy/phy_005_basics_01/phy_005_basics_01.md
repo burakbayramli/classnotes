@@ -345,7 +345,7 @@ hesaplanıyor, ki bu çoğunlukla $W$ ile tanımlanan iş.
 
 Güç (Power)
 
-Bir zaman aralığında yapılan ise güç adı verilir. Mesela $\Delta t$ zaman
+Bir zaman aralığında yapılan işe güç adı verilir. Mesela $\Delta t$ zaman
 aralığında bir objeye kuvvet uyguladık ve bir iş yapıldı, bu süre içinde
 uygulanan güç
 
@@ -602,3 +602,4 @@ Kaynaklar
 [8] Wikipedia, [https://en.wikipedia.org/wiki/Earth_mass#Early_estimates](https://en.wikipedia.org/wiki/Earth_mass#Early_estimates)
 
 [10] Masson, *Elastic Collisions in 3D*, [https://exploratoria.github.io/exhibits/mechanics/elastic-collisions-in-3d/index.html](https://exploratoria.github.io/exhibits/mechanics/elastic-collisions-in-3d/index.html)
+   
