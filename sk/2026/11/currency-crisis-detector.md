@@ -353,8 +353,6 @@ Kodlar
 
 [curr_crisis.py](curr_crisis.py)
 
-[devam edecek]
-
 Kaynaklar
 
 [1] <a href="https://github.com/KMueller-Lab/Global-Macro-Database">GMD Github</a>

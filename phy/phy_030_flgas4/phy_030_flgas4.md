@@ -1,5 +1,7 @@
 # Sıvı ve Gaz Mekaniği - 4
 
+Euler Denklemleri
+
 Amacımız üç boyutlu Euler denklemlerini türetmek, bu formüller gaz
 mekaniğini hesaplayabilir. Bu formülasyon için yapılan bazı
 faraziyeler: gazın çalkantılı (unsteady), sıkıştırılabilir, ideal
