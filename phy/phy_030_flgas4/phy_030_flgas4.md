@@ -255,10 +255,7 @@ $$
 Yani
 
 $$
-\frac{\partial\rho}{\partial t}
-+
-\nabla\cdot(\rho\mathbf V)
-=0.
+\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\mathbf V) =0.
 $$
 
 Momentum Muhafazası
@@ -440,6 +437,7 @@ $$
 +
 \nabla p
 =0
+\tag{5}
 $$
 
 olarak gösterilebilir.
@@ -539,16 +537,38 @@ $$
 \nabla \cdot \left[(\rho E+p)\mathbf V \right] = 0
 $$
 
+Not: Üstteki türetim için lazım olmadı fakat[1, sf. 70]'e göre $E$
+enerjisinin bileşenleri vardır, bunlar birim kütledeki iç enerji $e$,
+diğeri ise yine birim kütledeki kinetik enerji $V^2/2$. Nihai $E$
+formülü $E = e = V^2 / 2$.
+
 Not: Altta gerçek dünyadan bir örnek, bir piston aşağı doğru inince
 kütle aktarımı olmaz, ama iç hacimdeki enerji artar, çünkü kuvvet
 çarpı mesafeye oranlı bir iş yapılmıştır.
 
 ![](phy_030_flgas4_01.jpg)
 
-Bu denklemler [1, sf. 77]'deki muhafaza formundaki Euler denklemlerine
-benziyor mu? Oradaki denklemler
+Böylece tüm gerekli formülleri elde etmiş olduk. Ürettiğimiz tüm
+formülleri alt alta yazacak olursak,
 
-Kutle
+$$
+\frac{\partial\rho}{\partial t} + \nabla\cdot(\rho\mathbf V) =0.
+$$
+
+$$
+\frac{\partial(\rho\mathbf V)}{\partial t} +
+\nabla\cdot(\rho\mathbf V\mathbf V^T) + \nabla p =0
+$$
+
+$$
+\dfrac{\partial(\rho E)}{\partial t} +
+\nabla \cdot \left[(\rho E+p)\mathbf V \right] = 0
+$$
+
+Bu türetilen denklemler [1, sf. 77]'deki (muhafaza formu) Euler
+denklemlerine benziyor mu? Orada,
+
+Kütle
 
 $$
 \frac{\partial\rho}{\partial t}+\nabla\cdot(\rho\mathbf V)=0
@@ -581,9 +601,44 @@ $$
 - \frac{\partial(wp)}{\partial z}
 $$
 
+olarak gösterilmişti.
+
 Dikkat: [1]'ın enerji denklemindeki gövde kuvveti $+\rho\dot q$ ve
 hacimsel ısı eki $\rho\mathbf f\cdot\mathbf V$ terimleri atıldı çünkü
 biz onları sıfır kabul ettik.
+
+Kütle
+
+Bu denklemi kontrol etmeye gerek yok, aynı formül.
+
+Momentum 
+
+Formül (5)'in x satırına bakalım
+
+- $\rho\mathbf V\mathbf V^T$ ifadesinin x satırı suna eşittir, $(\rho
+  u^2, \rho uv, \rho uw) = \rho u (u,v,w)=\rho u\mathbf V$. Boylece
+  $\nabla \cdot ( )$ içindeki terimi elde ettik.
+
+- $\partial(\rho\mathbf V) / \partial t$ ifadesinin x satırı
+  $\partial(\rho u) / \partial t$, bu basit.
+
+- Aynı şekilde $\nabla p$'nin x satırı $\frac{\partial p}{\partial
+  x}$, gerçi (1) onu eşitliğin sağ tarafına almış, işareti eksi
+  oluyor, ama aynı şey.
+
+Hepsini biraraya koyunca
+
+$$
+\frac{\partial(\rho u)}{\partial t}+\nabla\cdot(\rho u\mathbf V) =
+-\frac{\partial p}{\partial x}
+$$
+
+elde edebiliriz. Diğer satırlar y,z için benzer yaklaşım geçerli,
+böylece (5)'teki momentum formülleri elde edilir.
+
+Enerji
+
+
 
 
 [devam edecek]

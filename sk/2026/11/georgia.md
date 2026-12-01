@@ -24,10 +24,37 @@ bunu sevenler daha da çok hoşlanacaktır.
 
 Kafeler
 
+Iyi
+
+---
+
 - Aroma
 - Minimalist (Batumi Seaview)
 - Bezh Mezh
-- Hilton Batumi (Cafe)
-- Minimalist (Hilton yakindaki)
-- Randez Vouz
+- Hilton Cafe
+- Minimalist (Hilton yakininda)
+- Kopi
+- Pure
+- Rhino
+- Occali Cafe
+- Louiville
+- Melodi
+- Moonrise
+- Nord Coffee Base
 
+Denendi
+
+---
+
+- Coffeetopia
+- Central
+- Alibi
+- Sheraton Cafe
+- Cheveni Sakhli (not for working)
+- Coffee Point (bolge kotu)
+- Urban Roastery (uzak, averaj)
+- Lovita (bolge kotu)
+- JUSTCafe (yok)
+- Global Cafe (iyi ama bos, gurultulu muzik)
+- XIX (yer kotu)
+- NOVA (fena degil ama bos)
