@@ -638,10 +638,56 @@ böylece (5)'teki momentum formülleri elde edilir.
 
 Enerji
 
+En son eristigimiz form
 
+$$
+\frac{\partial(\rho E)}{\partial t}+\nabla\cdot\big[(\rho E+p)\mathbf V\big]=0
+$$
 
+Uzaklaşım (divergence) lineer olduğu için İkinci terimi şöyle
+açabiliriz,
 
-[devam edecek]
+$$
+\frac{\partial(\rho E)}{\partial t} +
+\nabla\cdot(\rho E\mathbf V) +
+\nabla\cdot(p\mathbf V) = 0
+$$
+
+$p$ içeren basıncın yaptığı işi ayırıp sağa alabiliriz,
+
+$$
+\frac{\partial(\rho E)}{\partial t} +
+\nabla\cdot(\rho E\mathbf V) = -
+\nabla\cdot(p\mathbf V)
+$$
+
+Eşitliğin sağ tarafındakilerin bileşenlerini gösterirsek,
+
+$$
+\frac{\partial(\rho E)}{\partial t} +
+\nabla\cdot(\rho E\mathbf V) =
+-\frac{\partial(up)}{\partial x}
+-\frac{\partial(vp)}{\partial y}
+-\frac{\partial(wp)}{\partial z}
+$$
+
+$E=e+V^2/2$ değerini formüldeki yerlerine koyarsak,
+
+$$
+\frac{\partial}{\partial t}
+\left[
+   \rho\left(e+\frac{V^2}{2}\right)
+\right] +
+\nabla\cdot\left[
+   \rho\left(e+\frac{V^2}{2}\right)\mathbf V
+\right]
+=
+-\frac{\partial(up)}{\partial x}
+-\frac{\partial(vp)}{\partial y}
+-\frac{\partial(wp)}{\partial z}
+$$
+
+Anderson'un [1, sf. 78]'de gösterdiği formüle erişmiş oluyoruz.
 
 Kaynaklar
 

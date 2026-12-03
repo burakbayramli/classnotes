@@ -3,6 +3,8 @@
 
 ## En Son
 
+3/12 - [Sıvı ve Gaz Mekaniği - 4](https://burakbayramli.github.io/dersblog/phy/phy_030_flgas4/sivi_ve_gaz_mekanigi__4.html)
+
 12/11 - [Kur Krizi Alarmı](https://burakbayramli.github.io/dersblog/sk/2026/11/currency-crisis-detector.html)
 
 5/8 - [Para, Enflasyon, Kurlar](https://burakbayramli.github.io/dersblog/tser/tser_100_macro/para_enflasyon_kurlar.html)
@@ -10,8 +12,6 @@
 31/7 - [PyMC](https://burakbayramli.github.io/dersblog/sk/2026/07/pymc.html)
 
 28/7 - [Coğrafi İstatistiki Hesaplar, Oranlar - Yeni Kod](https://burakbayramli.github.io/dersblog/stat/stat_082_rapoi/cografi_istatistiki_hesaplar_oranlar.html)
-
-28/7 - [MRF, Gürültü Giderme - Ekler](https://burakbayramli.github.io/dersblog/stat/stat_173_denoise/markov_rasgele_alanlari__markov_random_fields_mrf__gurultu_giderme.html)
 
 ## Konular, Referans
 
