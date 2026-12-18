@@ -13,7 +13,7 @@ mümkün:
 
 $$p(x) \propto \exp\left(\frac{f(x)}{T}\right)$$
 
-Burada $T$'ye "sıcaklık" parametresi ismi verilir, sıcaklık değiştikça
+Burada $T$'ye "sıcaklık" parametresi ismi verilir, sıcaklık değiştikçe
 $f(x)$ ve $p(x)$ arasındaki bazı tür benzerlikler artar / azalır,
 bunları yazının devamında işleyeceğiz.
 
@@ -24,8 +24,8 @@ Başka bir deyişle, optimizasyonda şunu bulmak isteriz: $$x^* =
 
 $$p(x) = \frac{1}{Z} \exp\left(-\frac{f(x)}{T}\right)$$
 
-burada $Z$ bölüşüm fonksiyonu (normalleştirme sabiti) ve $T$ daha once
-belirttigimiz gibi "sıcaklık".
+Formüldeki $Z$ bölüşüm fonksiyonu (normalleştirme sabiti) ve $T$ daha
+once belirttigimiz gibi "sıcaklık".
 
 * $T$ yüksek olduğunda: Dağılım düzdür; örnekleme, manzara üzerinde rastgele bir yürüyüş gibidir.
 
@@ -140,7 +140,7 @@ kullandık? Bazı sebepler var.
   hesaplanmasını basitleştirir.
 
 * Türevi alınabilirlik: Üstel fonksiyon pürüzsüzdür ve sonsuz kez
-  türevlenebilir.
+  türevi alınabilir.
 
 * Toplamsallık ve Bağımsız Değişkenler: Amaç fonksiyonunuz bağımsız
   bileşenlerin toplamıysa, $f(x, y) = g(x) + h(y)$, üstel dönüşüm bu
@@ -539,3 +539,4 @@ Kaynaklar
     Languages for Scientific and Engineering Computation,
     81–94. Elsevier North-Holland, Inc., 1984.
 
+   

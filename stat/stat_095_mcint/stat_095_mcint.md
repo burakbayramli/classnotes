@@ -487,13 +487,13 @@ PF'lerin Evrensel Örnekleyici Olarak Davranışı
 
 Zor, statik bir dağılım $\pi(x)$'ten örneklemek için SMC, kolay bir
 şeyden (düzgün bir Gaussian gibi) başlayıp yavaş yavaş karmaşık
-hedefinize "soğuyan" bir ara dağılımlar "köprüsü" oluştururuz.
+hedefimize "soğuyan" bir ara dağılımlar "köprüsü" oluştururuz.
 
 Dizi: $\pi_0, \pi_1, \dots, \pi_T$ şeklinde bir dizi tanımlarız;
-burada $\pi_0$'dan örneklemek kolaydır ve $\pi_T$ gerçek hedefinizdir.
+burada $\pi_0$'dan örneklemek kolaydır ve $\pi_T$ gerçek hedefimizdir.
 
 Parçacıklar: $\pi_0$'dan örneklenen bir parçacık popülasyonuyla
-başlarsınız (tıpkı görüntü işleme örneklerinde olduğu gibi).
+başlarız (tıpkı görüntü işleme örneklerinde olduğu gibi).
 
 Ufak bir fark, mutasyon evresinde tüm parçacıkların tek bir noktaya
 çökmesini önlemek için standart bir MCMC adımı (Metropolis gibi)
@@ -504,7 +504,11 @@ dağılımlarını tanımlamak için kullanılan numara geometrik oynama
 (geometric tempering) tekniği. Bir geçiş "takvimi" hazırlarız,
 $\beta_i$ katsayıları üzerinden, bunlar 0 ile 1 arasındaki reel
 sayılar, $\beta_0 = 0,\ \beta_1,\ \ldots,\ \beta_T = 1$. Ara dağılım
-şöyle tanımlanır, $\pi_t(x) \propto p(x)^{\beta_t}$.
+şöyle tanımlanır,
+
+$$
+\pi_t(x) \propto p(x)^{\beta_t}
+$$
 
 Bu numara niye işliyor? Çünkü dikkatle bakarsak $\beta = 0$: $\pi_0(x)
 \propto p(x)^0 = 1$. Sürekli 1 döndüren dağılım nedir? Birörnek
@@ -518,7 +522,7 @@ onu takip eden Sıralı Monte Carlo işlemi doğru örneklemleri toplamaya
 doğru değişmiş oluyor. 
 
 Altta iki Gaussian içeren bir çetrefil dağılımdan örneklem almak için
-üstteki yaklaşımı kullandık.
+tarif edilen yaklaşımı kullandık.
 
 Örnek
 
@@ -627,3 +631,5 @@ Kaynaklar
 [4] Barber, *Bayesian Reasoning and Machine Learning*
 
 [5] Bayramli, *Istatistik - Markov Zincirleri Monte Carlo, Metropolis-Hastings, Gibbs*
+
+    

@@ -443,18 +443,18 @@ $$
 olarak gösterilebilir.
 
 Dikkat edersek $\tau_{xx}$n, $\tau_{xy}$, $\tau_{xz}$, vs. gibi
-materyel mekanığinde olan büyüklükler üstteki denklemde yok, çünkü
+materyel mekaniğinde olan büyüklükler üstteki denklemde yok, çünkü
 Euler denklemleri akışkanlık faraziyesi ile bunları yok sayıyor,
 böylece daha sade bir formülasyona erisebiliyor. Tam tekmilli
 Navier–Stokes denkleminde bu büyüklükler mevcuttur.
 
 Enerji Muhafazasi
 
-Birim hacimdeki toplam enerjinin $\rho E$ oldugunu soylemistik, x
-yonundeki kutle akisi $\rho u$, o zaman x yonundeki enerji akisinin
-$\rho E u$ oldugunu soyleyebiliriz. Benzer sekilde y,z yonleri icin
-$\rho E v$, $\rho E w$ olacaktir. Simdi yine ufak hacimimizdeki net
-enerji durumuna bakalim, net akis daha once kullandigimiz teknikler
+Birim hacimdeki toplam enerjinin $\rho E$ olduğunu söylemiştik, x
+yönündeki kütle akışı $\rho u$, o zaman x yönündeki enerji akışının
+$\rho E u$ olduğunu söyleyebiliriz. Benzer şekilde y,z yönleri için
+$\rho E v$, $\rho E w$ olacaktır. Şimdi yine ufak hacimimizdeki net
+enerji durumuna bakalım, net akış daha önce kullandığımız teknikler
 ile
 
 $$
@@ -463,7 +463,7 @@ $$
 - \frac{\partial(\rho Ew)}{\partial z}
 $$
 
-ile gosterilebilir.
+ile gösterilebilir.
 
 Fakat bir enerji değiştirme yöntemi daha var. Aynen momentum
 durumundaki kontrol hacimi içindeki momentumu kütle yer değişimi
@@ -540,7 +540,7 @@ $$
 Not: Üstteki türetim için lazım olmadı fakat[1, sf. 70]'e göre $E$
 enerjisinin bileşenleri vardır, bunlar birim kütledeki iç enerji $e$,
 diğeri ise yine birim kütledeki kinetik enerji $V^2/2$. Nihai $E$
-formülü $E = e = V^2 / 2$.
+formül $E = e + V^2 / 2$.
 
 Not: Altta gerçek dünyadan bir örnek, bir piston aşağı doğru inince
 kütle aktarımı olmaz, ama iç hacimdeki enerji artar, çünkü kuvvet
@@ -603,7 +603,7 @@ $$
 
 olarak gösterilmişti.
 
-Dikkat: [1]'ın enerji denklemindeki gövde kuvveti $+\rho\dot q$ ve
+Dikkat: [1]'in enerji denklemindeki gövde kuvveti $+\rho\dot q$ ve
 hacimsel ısı eki $\rho\mathbf f\cdot\mathbf V$ terimleri atıldı çünkü
 biz onları sıfır kabul ettik.
 
@@ -638,7 +638,7 @@ böylece (5)'teki momentum formülleri elde edilir.
 
 Enerji
 
-En son eristigimiz form
+En son eriştiğimiz form
 
 $$
 \frac{\partial(\rho E)}{\partial t}+\nabla\cdot\big[(\rho E+p)\mathbf V\big]=0
@@ -695,3 +695,4 @@ Kaynaklar
 
 [2] Bayramlı, *Fizik - Temel Fizik 1, İvme, Hız, Yerçekimi*
 
+  
