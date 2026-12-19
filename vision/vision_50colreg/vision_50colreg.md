@@ -493,6 +493,150 @@ print (np.array(im).shape)
 
 Görüldüğü gibi imaj matrisinde artık her hücrede üç öğe var.
 
+```python
+from PIL import Image, ImageDraw
+import pandas as pd
+import scipy.linalg as lin
+
+def get_pixels(box, arr):
+    (yw,xw,d) = arr.shape
+    (bx1,by1) = box[0]; (bx2,by2) = box[1]
+    by1 = yw-by1; by2 = yw-by2
+    x1 = min(bx1,bx2); x2 = max(bx1,bx2)
+    y1 = min(by1,by2); y2 = max(by1,by2)
+    arr = arr[y1:y2, x1:x2, :]
+    return arr
+
+def draw_boxes_color(bs, im):
+    arr = np.asarray(im)
+    draw = ImageDraw.Draw(im)
+    colors = ['magenta','green','white','red','yellow']
+    for i,b in enumerate(bs):
+        fr = b[0]; to = b[1]
+        bnew = [(fr[0],arr.shape[0]-fr[1]),(to[0],arr.shape[0]-to[1])]
+        draw.rectangle(bnew,outline=colors[i])
+    plt.imshow(im)
+    
+def loglikratio(box1,box2,arr):
+    arr1 = get_pixels(box1, arr)
+    arr2 = get_pixels(box2, arr)
+    tarr1 = np.reshape(arr1, (arr1.shape[0]*arr1.shape[1],3))
+    tarr2 = np.reshape(arr2, (arr2.shape[0]*arr2.shape[1],3))
+    tarr0 = np.vstack((tarr1,tarr2))
+    sd0 = lin.det(np.cov(tarr0.T))
+    sd1 = lin.det(np.cov(tarr1.T))
+    sd2 = lin.det(np.cov(tarr2.T))
+    LLR = len(tarr0)/2*np.log(sd0) - len(tarr1)/2*np.log(sd1) - len(tarr2)/2*np.log(sd2)
+    return LLR
+```
+
+```python
+box1 = [(79,144),(100,282)]
+box2 = [(63,154),(117,287)]
+box3 = [(80,63),(95,260)]
+
+im = Image.open('t00100.jpg').convert('HSV')
+draw_boxes_color([box1,box2],im)
+plt.savefig('vision_50colreg_09.png')
+im = Image.open('t00100.jpg').convert('HSV')
+draw_boxes_color([box1,box3],im)
+plt.savefig('vision_50colreg_11.png')
+```
+
+![](vision_50colreg_09.png)
+
+![](vision_50colreg_11.png)
+
+Resimde 1. ve 2., sonra 1. ve 3. bölgeler arasında olurluk oranını
+hesaplayalım,
+
+```python
+arr = np.array(im)
+print  loglikratio(box1,box2,arr) 
+print  loglikratio(box1,box3,arr) 
+```
+
+```python
+874.532775212
+635.48295072
+```
+
+Farklı bir resme bakalım, Alcatraz adasının bir fotoğrafı mesela,
+
+```python
+box1 = [(36,134),(86,201)]
+box2 = [(3,125),(37,200)]
+im = Image.open('../vision_01/alcatraz1.png').convert('HSV')
+draw_boxes_color([box1,box2],im)
+plt.savefig('vision_50colreg_12.png')
+```
+
+![](vision_50colreg_12.png)
+
+```python
+print loglikratio(box1,box2, arr)
+```
+
+```python
+6599.1051811
+```
+
+```python
+box3 = [(19,89),(76,124)]
+im = Image.open('../vision_01/alcatraz1.png').convert('HSV')
+draw_boxes_color([box1,box3],im)
+plt.savefig('vision_50colreg_06.png')
+```
+
+![](vision_50colreg_06.png)
+
+```python
+print loglikratio(box1,box3,arr)
+```
+
+```python
+3171.54541435
+```
+
+Daha zor bir örnek
+
+```python
+box1 = [(35,144),(87,292)]
+box2 = [(106,183),(158,287)]
+box3 = [(117,86),(132,160)]
+box4 = [(106,183),(138,287)]
+im = Image.open('castle.png').convert('HSV')
+draw_boxes_color([box1,box2],im)
+plt.savefig('vision_50colreg_07.png')
+im = Image.open('castle.png').convert('HSV')
+draw_boxes_color([box2,box3],im)
+plt.savefig('vision_50colreg_08.png')
+im = Image.open('castle.png').convert('HSV')
+draw_boxes_color([box1,box4],im)
+plt.savefig('vision_50colreg_10.png')
+```
+
+![](vision_50colreg_07.png)
+
+![](vision_50colreg_08.png)
+
+![](vision_50colreg_10.png)
+
+```python
+im = Image.open('castle.png').convert('HSV')
+arr = np.array(im)
+print loglikratio(box1,box2,arr)
+print loglikratio(box2,box3,arr)
+print loglikratio(box1,box3,arr)
+print loglikratio(box1,box4,arr)
+```
+
+```python
+23886.6334257
+527.840460625
+15695.3369086
+17913.2279323
+```
 
 Kaynaklar
 
@@ -503,7 +647,7 @@ Kaynaklar
 [3] Forstner, *A Metric for Covariance Matrices*, [https://www.ipb.uni-bonn.de/pdfs/Forstner1999Metric.pdf](https://www.ipb.uni-bonn.de/pdfs/Forstner1999Metric.pdf)
 
 [4] Porikli, *Region Covariance: A Fast Descriptor for Detection and Classification*,
-    [URL](https://www.porikli.com/mysite/pdfs/porikli%202006%20-%20Region%20Covariance%20A%20Fast%20Descriptor%20for%20Detection%20and%20Classification.pdf)
+    [URL](https://www.merl.com/publications/docs/TR2005-111.pdf)
 
 
 

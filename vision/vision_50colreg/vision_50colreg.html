@@ -8,7 +8,8 @@
     <script type="text/x-mathjax-config">
     MathJax.Hub.Register.StartupHook("TeX Jax Ready",function () {
       MathJax.Hub.Insert(MathJax.InputJax.TeX.Definitions.macros,{
-        cancel: ["Extension","cancel"], cancelto: ["Extension","cancel"]
+        cancel: ["Extension","cancel"], cancelto: ["Extension","cancel"],
+        ud: ["Macro", "{\\,\\mathrm{d}#1}\\,", 1]
       });
     });
     </script>  
@@ -524,6 +525,115 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a h
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span> (np.array(im).shape)</span></code></pre></div>
 <pre><code>(360, 640, 3)</code></pre>
 <p>Görüldüğü gibi imaj matrisinde artık her hücrede üç öğe var.</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> PIL <span class="im">import</span> Image, ImageDraw</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> scipy.linalg <span class="im">as</span> lin</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> get_pixels(box, arr):</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    (yw,xw,d) <span class="op">=</span> arr.shape</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    (bx1,by1) <span class="op">=</span> box[<span class="dv">0</span>]<span class="op">;</span> (bx2,by2) <span class="op">=</span> box[<span class="dv">1</span>]</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    by1 <span class="op">=</span> yw<span class="op">-</span>by1<span class="op">;</span> by2 <span class="op">=</span> yw<span class="op">-</span>by2</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    x1 <span class="op">=</span> <span class="bu">min</span>(bx1,bx2)<span class="op">;</span> x2 <span class="op">=</span> <span class="bu">max</span>(bx1,bx2)</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    y1 <span class="op">=</span> <span class="bu">min</span>(by1,by2)<span class="op">;</span> y2 <span class="op">=</span> <span class="bu">max</span>(by1,by2)</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>    arr <span class="op">=</span> arr[y1:y2, x1:x2, :]</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> arr</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> draw_boxes_color(bs, im):</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    arr <span class="op">=</span> np.asarray(im)</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>    draw <span class="op">=</span> ImageDraw.Draw(im)</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a>    colors <span class="op">=</span> [<span class="st">&#39;magenta&#39;</span>,<span class="st">&#39;green&#39;</span>,<span class="st">&#39;white&#39;</span>,<span class="st">&#39;red&#39;</span>,<span class="st">&#39;yellow&#39;</span>]</span>
+<span id="cb14-18"><a href="#cb14-18" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i,b <span class="kw">in</span> <span class="bu">enumerate</span>(bs):</span>
+<span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a>        fr <span class="op">=</span> b[<span class="dv">0</span>]<span class="op">;</span> to <span class="op">=</span> b[<span class="dv">1</span>]</span>
+<span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>        bnew <span class="op">=</span> [(fr[<span class="dv">0</span>],arr.shape[<span class="dv">0</span>]<span class="op">-</span>fr[<span class="dv">1</span>]),(to[<span class="dv">0</span>],arr.shape[<span class="dv">0</span>]<span class="op">-</span>to[<span class="dv">1</span>])]</span>
+<span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a>        draw.rectangle(bnew,outline<span class="op">=</span>colors[i])</span>
+<span id="cb14-22"><a href="#cb14-22" aria-hidden="true" tabindex="-1"></a>    plt.imshow(im)</span>
+<span id="cb14-23"><a href="#cb14-23" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb14-24"><a href="#cb14-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> loglikratio(box1,box2,arr):</span>
+<span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a>    arr1 <span class="op">=</span> get_pixels(box1, arr)</span>
+<span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a>    arr2 <span class="op">=</span> get_pixels(box2, arr)</span>
+<span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a>    tarr1 <span class="op">=</span> np.reshape(arr1, (arr1.shape[<span class="dv">0</span>]<span class="op">*</span>arr1.shape[<span class="dv">1</span>],<span class="dv">3</span>))</span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a>    tarr2 <span class="op">=</span> np.reshape(arr2, (arr2.shape[<span class="dv">0</span>]<span class="op">*</span>arr2.shape[<span class="dv">1</span>],<span class="dv">3</span>))</span>
+<span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a>    tarr0 <span class="op">=</span> np.vstack((tarr1,tarr2))</span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a>    sd0 <span class="op">=</span> lin.det(np.cov(tarr0.T))</span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a>    sd1 <span class="op">=</span> lin.det(np.cov(tarr1.T))</span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a>    sd2 <span class="op">=</span> lin.det(np.cov(tarr2.T))</span>
+<span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a>    LLR <span class="op">=</span> <span class="bu">len</span>(tarr0)<span class="op">/</span><span class="dv">2</span><span class="op">*</span>np.log(sd0) <span class="op">-</span> <span class="bu">len</span>(tarr1)<span class="op">/</span><span class="dv">2</span><span class="op">*</span>np.log(sd1) <span class="op">-</span> <span class="bu">len</span>(tarr2)<span class="op">/</span><span class="dv">2</span><span class="op">*</span>np.log(sd2)</span>
+<span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> LLR</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>box1 <span class="op">=</span> [(<span class="dv">79</span>,<span class="dv">144</span>),(<span class="dv">100</span>,<span class="dv">282</span>)]</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>box2 <span class="op">=</span> [(<span class="dv">63</span>,<span class="dv">154</span>),(<span class="dv">117</span>,<span class="dv">287</span>)]</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>box3 <span class="op">=</span> [(<span class="dv">80</span>,<span class="dv">63</span>),(<span class="dv">95</span>,<span class="dv">260</span>)]</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&#39;t00100.jpg&#39;</span>).convert(<span class="st">&#39;HSV&#39;</span>)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>draw_boxes_color([box1,box2],im)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">&#39;vision_50colreg_09.png&#39;</span>)</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&#39;t00100.jpg&#39;</span>).convert(<span class="st">&#39;HSV&#39;</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>draw_boxes_color([box1,box3],im)</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">&#39;vision_50colreg_11.png&#39;</span>)</span></code></pre></div>
+<p><img src="vision_50colreg_09.png" /></p>
+<p><img src="vision_50colreg_11.png" /></p>
+<p>Resimde 1. ve 2., sonra 1. ve 3. bölgeler arasında olurluk oranını
+hesaplayalım,</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>arr <span class="op">=</span> np.array(im)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>  loglikratio(box1,box2,arr) </span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>  loglikratio(box1,box3,arr) </span></code></pre></div>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fl">874.532775212</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fl">635.48295072</span></span></code></pre></div>
+<p>Farklı bir resme bakalım, Alcatraz adasının bir fotoğrafı mesela,</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>box1 <span class="op">=</span> [(<span class="dv">36</span>,<span class="dv">134</span>),(<span class="dv">86</span>,<span class="dv">201</span>)]</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>box2 <span class="op">=</span> [(<span class="dv">3</span>,<span class="dv">125</span>),(<span class="dv">37</span>,<span class="dv">200</span>)]</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&#39;../vision_01/alcatraz1.png&#39;</span>).convert(<span class="st">&#39;HSV&#39;</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>draw_boxes_color([box1,box2],im)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">&#39;vision_50colreg_12.png&#39;</span>)</span></code></pre></div>
+<p><img src="vision_50colreg_12.png" /></p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span> loglikratio(box1,box2, arr)</span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fl">6599.1051811</span></span></code></pre></div>
+<div class="sourceCode" id="cb21"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>box3 <span class="op">=</span> [(<span class="dv">19</span>,<span class="dv">89</span>),(<span class="dv">76</span>,<span class="dv">124</span>)]</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&#39;../vision_01/alcatraz1.png&#39;</span>).convert(<span class="st">&#39;HSV&#39;</span>)</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>draw_boxes_color([box1,box3],im)</span>
+<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">&#39;vision_50colreg_06.png&#39;</span>)</span></code></pre></div>
+<p><img src="vision_50colreg_06.png" /></p>
+<div class="sourceCode" id="cb22"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span> loglikratio(box1,box3,arr)</span></code></pre></div>
+<div class="sourceCode" id="cb23"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fl">3171.54541435</span></span></code></pre></div>
+<p>Daha zor bir örnek</p>
+<div class="sourceCode" id="cb24"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>box1 <span class="op">=</span> [(<span class="dv">35</span>,<span class="dv">144</span>),(<span class="dv">87</span>,<span class="dv">292</span>)]</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>box2 <span class="op">=</span> [(<span class="dv">106</span>,<span class="dv">183</span>),(<span class="dv">158</span>,<span class="dv">287</span>)]</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>box3 <span class="op">=</span> [(<span class="dv">117</span>,<span class="dv">86</span>),(<span class="dv">132</span>,<span class="dv">160</span>)]</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>box4 <span class="op">=</span> [(<span class="dv">106</span>,<span class="dv">183</span>),(<span class="dv">138</span>,<span class="dv">287</span>)]</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&#39;castle.png&#39;</span>).convert(<span class="st">&#39;HSV&#39;</span>)</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>draw_boxes_color([box1,box2],im)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">&#39;vision_50colreg_07.png&#39;</span>)</span>
+<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&#39;castle.png&#39;</span>).convert(<span class="st">&#39;HSV&#39;</span>)</span>
+<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>draw_boxes_color([box2,box3],im)</span>
+<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">&#39;vision_50colreg_08.png&#39;</span>)</span>
+<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&#39;castle.png&#39;</span>).convert(<span class="st">&#39;HSV&#39;</span>)</span>
+<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a>draw_boxes_color([box1,box4],im)</span>
+<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">&#39;vision_50colreg_10.png&#39;</span>)</span></code></pre></div>
+<p><img src="vision_50colreg_07.png" /></p>
+<p><img src="vision_50colreg_08.png" /></p>
+<p><img src="vision_50colreg_10.png" /></p>
+<div class="sourceCode" id="cb25"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>im <span class="op">=</span> Image.<span class="bu">open</span>(<span class="st">&#39;castle.png&#39;</span>).convert(<span class="st">&#39;HSV&#39;</span>)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>arr <span class="op">=</span> np.array(im)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span> loglikratio(box1,box2,arr)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span> loglikratio(box2,box3,arr)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span> loglikratio(box1,box3,arr)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span> loglikratio(box1,box4,arr)</span></code></pre></div>
+<div class="sourceCode" id="cb26"><pre
+class="sourceCode python"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fl">23886.6334257</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a><span class="fl">527.840460625</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a><span class="fl">15695.3369086</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="fl">17913.2279323</span></span></code></pre></div>
 <p>Kaynaklar</p>
 <p>[1] Schunk, <em>Machine Vision</em></p>
 <p>[2] Dhakar, <em>Color Thief</em>, <a
@@ -532,7 +642,7 @@ href="https://github.com/fengsp/color-thief-py">https://github.com/fengsp/color-
 href="https://www.ipb.uni-bonn.de/pdfs/Forstner1999Metric.pdf">https://www.ipb.uni-bonn.de/pdfs/Forstner1999Metric.pdf</a></p>
 <p>[4] Porikli, <em>Region Covariance: A Fast Descriptor for Detection
 and Classification</em>, <a
-href="https://www.porikli.com/mysite/pdfs/porikli%202006%20-%20Region%20Covariance%20A%20Fast%20Descriptor%20for%20Detection%20and%20Classification.pdf">URL</a></p>
+href="https://www.merl.com/publications/docs/TR2005-111.pdf">URL</a></p>
 <p>
   <a href="..">Yukarı</a>
 </p>
