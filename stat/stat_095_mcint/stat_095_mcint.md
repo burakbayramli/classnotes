@@ -386,7 +386,7 @@ $$
 w_t^{(i)} \propto w_{t-1}^{(i)} \cdot p(y_t | x_t^{(i)})
 $$
 
-Parçacık Filtresi (SİR): Standart SİS algoritmasi bozulma problemiyle
+Parçacık Filtresi (SIR): Standart SIS algoritmasi bozulma problemiyle
 muzdariptir: birkaç döngü sonrasında parçacıkların neredeyse tamamının
 ağırlığı ihmal edilebilir düzeye düşer. Bunu çözmek için bir Yeniden
 Örnekleme adımı ekliyoruz. Etkin örneklem boyutu çok düşerse, mevcut
@@ -557,7 +557,7 @@ for t in range(1, n_steps):
     weights *= incremental_weights
     weights /= np.sum(weights)  # Normalleştir
     
-    # Yeniden ornekleme (hayatta kalma adimi)    
+    # Yeniden örnekleme (hayatta kalma adımı)    
     # Düşük ağırlıklı parçacıklar ölür, yüksek agırlıklılar klonlanır.
     # Yeniden örnekleyip örneklemeyeceğimize karar vermek için Etkin Örneklem Boyutu'nu (ESS) kontrol ediyoruz
     
@@ -568,7 +568,7 @@ for t in range(1, n_steps):
         weights = np.ones(n_particles) / n_particles
         
     # C. Mutasyon ("Sarsma" / MCMC Adımı)
-    # Bu, "bulutun" tek bir noktaya cokmesini onler.
+    # Bu, "bulutun" tek bir noktaya çökmesini önler.
     # Her parçacık için birkaç Metropolis adımı çalıştırıyoruz.
     for _ in range(3):
         proposals = particles + np.random.normal(0, sigma_mcmc, n_particles)
@@ -596,9 +596,17 @@ plt.savefig('stat_095_mcint_01.jpg')
 
 ![](stat_095_mcint_01.jpg)
 
-Kodlar
+Ufak Metropolis Adımı
 
-[face.py](face.py)
+Bu adım niye işliyor, bizi yaklaşmaya uğraştığımız olasılıktan
+uzaklaştırma tehlikesi var mı? Bu tehlike yok, çünkü Metropolis metodu
+da bir dağılımdan örneklem almak, ona yaklaşmak için yazılmıştır. Yani
+SMC ile soğutma yaparken ara adımlarda elimizdeki $p(x)^{\beta_t}$
+dağılımından Metropolis ile örneklem alırken ona yaklaşmış oluruz,
+uzaklaşmayız. Hedeften sapma tehlikesi yoktur, ayrıca faydalı yan etki
+olarak noktaların tek bir yere çökmesini engelliyoruz (yüksek
+ağırlıklı parçacıkların kopyalanması sırasında bu olabilir), ufak bir
+sarsma ile çeşitlendirme elde etmiş oluyoruz.
 
 ### Paralellik
 
@@ -611,13 +619,14 @@ olan ilişkisidir:
   yapılabilir. Her parçacık, "ağırlık" ve "mutasyon" aşamalarında aynı
   anda farklı bir GPU çekirdeğinde işletebilir.
 
-* Paralel olmayan tek kısım, yeniden ornekleme idi (parçacıkların
-  kimin hayatta kaldığını görmek için iletişim kurduğu yer). 2026'da,
-  bu adımı bile modern donanımda son derece hızlı hale getiren paralel 
+* Paralel olmayan tek kısım yeniden örnekleme idi (parçacıkların kimin
+  hayatta kaldığını görmek için iletişim kurduğu yer). 2026'da, bu
+  adımı bile modern donanımda son derece hızlı hale getiren paralel
   yeniden örnekleme algoritmaları mevcuttur.
 
+Kodlar
 
-[devam edecek]
+[face.py](face.py)
 
 Kaynaklar
 

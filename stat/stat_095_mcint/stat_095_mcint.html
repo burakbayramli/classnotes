@@ -452,7 +452,7 @@ x_{t-1}^{(i)})}}
 <p><span class="math display">\[
 w_t^{(i)} \propto w_{t-1}^{(i)} \cdot p(y_t | x_t^{(i)})
 \]</span></p>
-<p>Parçacık Filtresi (SİR): Standart SİS algoritmasi bozulma problemiyle
+<p>Parçacık Filtresi (SIR): Standart SIS algoritmasi bozulma problemiyle
 muzdariptir: birkaç döngü sonrasında parçacıkların neredeyse tamamının
 ağırlığı ihmal edilebilir düzeye düşer. Bunu çözmek için bir Yeniden
 Örnekleme adımı ekliyoruz. Etkin örneklem boyutu çok düşerse, mevcut
@@ -624,7 +624,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a hr
 <span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>    weights <span class="op">*=</span> incremental_weights</span>
 <span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>    weights <span class="op">/=</span> np.<span class="bu">sum</span>(weights)  <span class="co"># Normalleştir</span></span>
 <span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>    </span>
-<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Yeniden ornekleme (hayatta kalma adimi)    </span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Yeniden örnekleme (hayatta kalma adımı)    </span></span>
 <span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Düşük ağırlıklı parçacıklar ölür, yüksek agırlıklılar klonlanır.</span></span>
 <span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Yeniden örnekleyip örneklemeyeceğimize karar vermek için Etkin Örneklem Boyutu&#39;nu (ESS) kontrol ediyoruz</span></span>
 <span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>    </span>
@@ -635,7 +635,7 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a hr
 <span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>        weights <span class="op">=</span> np.ones(n_particles) <span class="op">/</span> n_particles</span>
 <span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>        </span>
 <span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># C. Mutasyon (&quot;Sarsma&quot; / MCMC Adımı)</span></span>
-<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Bu, &quot;bulutun&quot; tek bir noktaya cokmesini onler.</span></span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Bu, &quot;bulutun&quot; tek bir noktaya çökmesini önler.</span></span>
 <span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Her parçacık için birkaç Metropolis adımı çalıştırıyoruz.</span></span>
 <span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">3</span>):</span>
 <span id="cb6-45"><a href="#cb6-45" aria-hidden="true" tabindex="-1"></a>        proposals <span class="op">=</span> particles <span class="op">+</span> np.random.normal(<span class="dv">0</span>, sigma_mcmc, n_particles)</span>
@@ -660,8 +660,17 @@ class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a hr
 <span id="cb6-64"><a href="#cb6-64" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-65"><a href="#cb6-65" aria-hidden="true" tabindex="-1"></a>plt.savefig(<span class="st">&#39;stat_095_mcint_01.jpg&#39;</span>)</span></code></pre></div>
 <p><img src="stat_095_mcint_01.jpg" /></p>
-<p>Kodlar</p>
-<p><a href="face.py">face.py</a></p>
+<p>Ufak Metropolis Adımı</p>
+<p>Bu adım niye işliyor, bizi yaklaşmaya uğraştığımız olasılıktan
+uzaklaştırma tehlikesi var mı? Bu tehlike yok, çünkü Metropolis metodu
+da bir dağılımdan örneklem almak, ona yaklaşmak için yazılmıştır. Yani
+SMC ile soğutma yaparken ara adımlarda elimizdeki <span
+class="math inline">\(p(x)^{\beta_t}\)</span> dağılımından Metropolis
+ile örneklem alırken ona yaklaşmış oluruz, uzaklaşmayız. Hedeften sapma
+tehlikesi yoktur, ayrıca faydalı yan etki olarak noktaların tek bir yere
+çökmesini engelliyoruz (yüksek ağırlıklı parçacıkların kopyalanması
+sırasında bu olabilir), ufak bir sarsma ile çeşitlendirme elde etmiş
+oluyoruz.</p>
 <h3 id="paralellik">Paralellik</h3>
 <p>PF neden umut vadeden gelecek: SMC’nin 2026’da standart HMC veya
 Metropolis karşısında bu kadar zemin kazanmasının nedeni, donanımla olan
@@ -671,12 +680,13 @@ ilişkisidir:</p>
 yolu yürüyen tek kişidir. SMC’de ise bir sürü halinde gezinme
 yapılabilir. Her parçacık, “ağırlık” ve “mutasyon” aşamalarında aynı
 anda farklı bir GPU çekirdeğinde işletebilir.</p></li>
-<li><p>Paralel olmayan tek kısım, yeniden ornekleme idi (parçacıkların
+<li><p>Paralel olmayan tek kısım yeniden örnekleme idi (parçacıkların
 kimin hayatta kaldığını görmek için iletişim kurduğu yer). 2026’da, bu
 adımı bile modern donanımda son derece hızlı hale getiren paralel
 yeniden örnekleme algoritmaları mevcuttur.</p></li>
 </ul>
-<p>[devam edecek]</p>
+<p>Kodlar</p>
+<p><a href="face.py">face.py</a></p>
 <p>Kaynaklar</p>
 <p>[1] Zhao, <em>Monte Carlo integration in Python over univariate and
 multivariate functions</em>, <a
